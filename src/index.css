@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+/* ---------- Design tokens (derived from the reference screenshots) ---------- */
+@theme {
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-ink: #121315;
+  --color-paper: #ffffff;
+  --color-mist: #fafafa;
+  --color-line: #e3e3e3;
+  --color-muted: #6b6b70;
+  --color-lime: #FFADEE;
+  --color-cursor: #99C2FF;
+  --color-accent: #2f3df5;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  /* Lenis handles the smoothing; native smooth scrolling would fight it. */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+  body {
+    @apply bg-paper font-display text-ink antialiased;
+    overflow-x: hidden;
+  }
+  section[id] {
+    scroll-margin-top: 72px;
+  }
+  ::selection {
+    background: var(--color-lime);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html:not(.lenis) {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+@layer components {
+  /* Page gutters shared by every section so columns line up with the reference */
+  .gutter {
+    @apply px-5 md:px-10 lg:px-[72px];
+  }
+  /* Two-column layout: small label column + content column starting at ~28% */
+  .split {
+    @apply grid grid-cols-1 gap-6 md:grid-cols-[180px_1fr] lg:grid-cols-[286px_1fr] lg:gap-0;
+  }
+  /* "———— LABEL" mono marker used in the reference */
+  .rule-label {
+    @apply flex items-center gap-4 font-mono text-[13px] uppercase tracking-wide text-ink;
+  }
+  .rule-label::before {
+    content: "";
+    @apply block h-px w-16 bg-current md:w-[72px];
+  }
+  .eyebrow {
+    @apply font-sans text-[13px] font-medium uppercase tracking-[0.18em] text-muted;
+  }
+  .section-title {
+    @apply font-sans font-medium tracking-[-0.045em] text-ink;
+  }
+}

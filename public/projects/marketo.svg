@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-label="Marketo preview">
+<rect width="1600" height="1000" fill="#eef2ff"/>
+<g transform="translate(200 120)">
+<rect width="1200" height="760" rx="22" fill="#fff" stroke="#00000014" stroke-width="2"/>
+<path d="M0 22a22 22 0 0 1 22-22h1156a22 22 0 0 1 22 22v50H0z" fill="#f4f4f5"/>
+<circle cx="38" cy="36" r="9" fill="#ff5f57"/><circle cx="68" cy="36" r="9" fill="#febc2e"/><circle cx="98" cy="36" r="9" fill="#28c840"/>
+<rect x="300" y="18" width="600" height="36" rx="18" fill="#fff"/>
+<rect x="60" y="120" width="140" height="22" rx="11" fill="#2f3df5"/>
+<rect x="760" y="124" width="70" height="14" rx="7" fill="#d4d4d8"/><rect x="860" y="124" width="70" height="14" rx="7" fill="#d4d4d8"/><rect x="960" y="124" width="70" height="14" rx="7" fill="#d4d4d8"/>
+<rect x="1060" y="112" width="100" height="38" rx="19" fill="#2f3df5"/>
+<rect x="60" y="230" width="620" height="38" rx="12" fill="#18181b"/>
+<rect x="60" y="290" width="520" height="38" rx="12" fill="#18181b"/>
+<rect x="60" y="360" width="440" height="16" rx="8" fill="#d4d4d8"/>
+<rect x="60" y="392" width="380" height="16" rx="8" fill="#d4d4d8"/>
+<rect x="60" y="450" width="170" height="50" rx="25" fill="#2f3df5"/>
+<rect x="720" y="210" width="420" height="300" rx="26" fill="#2f3df5" opacity=".16"/>
+<circle cx="930" cy="360" r="86" fill="#2f3df5" opacity=".9"/>
+<rect x="60" y="580" width="350" height="140" rx="20" fill="#f4f4f5"/>
+<rect x="430" y="580" width="350" height="140" rx="20" fill="#f4f4f5"/>
+<rect x="800" y="580" width="340" height="140" rx="20" fill="#f4f4f5"/>
+</g>
+<text x="800" y="945" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" fill="#00000066">Marketo</text>
+</svg>

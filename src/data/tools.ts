@@ -1,0 +1,15 @@
+export const tools: string[] = [
+  'HTML5',
+  'CSS3',
+  'JavaScript',
+  'TypeScript',
+  'React.js',
+  'Tailwind CSS',
+  'Bootstrap',
+  'SCSS',
+  'PHP',
+  'SQL / Oracle SQL',
+  'Git',
+  'GitLab',
+  'Figma',
+]

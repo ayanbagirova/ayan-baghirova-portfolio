@@ -1,5 +1,6 @@
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion'
 import { useEffect, useLayoutEffect, type ReactNode } from 'react'
+import { useI18n } from './i18n/LanguageContext'
 import { initSmoothScroll, scrollToTop } from './lib/smoothScroll'
 import { Route, Routes, useLocation } from 'react-router-dom'
 import CustomCursor from './components/CustomCursor'
@@ -35,6 +36,7 @@ function ScrollManager() {
 
 export default function App() {
   const location = useLocation()
+  const { t } = useI18n()
   useEffect(() => initSmoothScroll(), [])
 
   return (
@@ -43,7 +45,7 @@ export default function App() {
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2 focus:text-white"
       >
-        Skip to content
+        {t.skip}
       </a>
       <ScrollManager />
       <CustomCursor />

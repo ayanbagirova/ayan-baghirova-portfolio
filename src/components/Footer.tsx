@@ -1,5 +1,6 @@
 import { ArrowUpRight } from 'lucide-react'
 import { site } from '../data/site'
+import { useI18n } from '../i18n/LanguageContext'
 import Button from './Button'
 import Reveal from './Reveal'
 import SplitHeading from './SplitHeading'
@@ -10,11 +11,12 @@ const socials = [
 ]
 
 export default function Footer() {
+  const { t } = useI18n()
   return (
     <footer id="contact" className="bg-ink text-white">
       <div className="gutter pb-10 pt-8 md:pt-10">
         <div className="split items-start">
-          <p className="rule-label !text-white">Contact</p>
+          <p className="rule-label !text-white">{t.footer.contact}</p>
           <ul className="flex flex-wrap gap-x-10 gap-y-3 text-[15px]">
             {socials.map((s) => (
               <li key={s.label}>
@@ -40,18 +42,17 @@ export default function Footer() {
           <span className="hidden md:block" aria-hidden />
           <div>
             <SplitHeading
-              text="Got an idea? Let’s get in touch."
-              className="max-w-[14ch] text-[clamp(2.6rem,6vw,5.2rem)] font-semibold leading-[1.02] tracking-[-0.035em]"
+              text={t.footer.title}
+              className="max-w-[16ch] text-[clamp(2.4rem,5.6vw,5rem)] font-semibold leading-[1.02] tracking-[-0.035em]"
             />
 
             <Reveal delay={0.1}>
               <p className="mt-8 max-w-[44ch] text-[clamp(1.1rem,2vw,1.6rem)] font-light leading-snug text-white/80">
-                Have a question or a project in mind? Reach out via email or send me a message and
-                let’s talk about your needs.
+                {t.footer.text}
               </p>
               <div className="mt-10">
                 <Button to="/contact" variant="lime">
-                  Let’s Talk
+                  {t.footer.button}
                 </Button>
               </div>
             </Reveal>
@@ -69,9 +70,9 @@ export default function Footer() {
 
         <div className="mt-20 flex flex-col justify-between gap-2 border-t border-white/15 pt-6 text-sm text-white/55 md:mt-28 md:flex-row">
           <p>
-            © {new Date().getFullYear()} {site.name}. All rights reserved.
+            © {new Date().getFullYear()} {site.name}. {t.footer.rights}
           </p>
-          <p>{site.title}</p>
+          <p>{t.hero.jobTitle}</p>
         </div>
       </div>
     </footer>

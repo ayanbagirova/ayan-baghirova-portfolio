@@ -4,7 +4,8 @@ import type { ReactNode } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import Button from '../components/Button'
 import Reveal from '../components/Reveal'
-import { getProject, projects } from '../data/projects'
+import { fmt } from '../i18n/LanguageContext'
+import { useContent } from '../i18n/useContent'
 
 const ease = [0.22, 1, 0.36, 1] as const
 
@@ -30,14 +31,16 @@ function Block({ label, children }: { label: string; children: ReactNode }) {
 
 export default function ProjectDetails() {
   const { slug = '' } = useParams()
+  const { t, projects, getProject } = useContent()
+  const d = t.details
   const project = getProject(slug)
 
   if (!project) {
     return (
       <section className="gutter flex min-h-[80svh] flex-col items-start justify-center gap-6 pt-32">
         <p className="font-mono text-[13px] uppercase">404</p>
-        <h1 className="text-5xl font-light tracking-tight">Project not found.</h1>
-        <Button to="/">Back to Home</Button>
+        <h1 className="text-5xl font-light tracking-tight">{d.notFound}</h1>
+        <Button to="/">{d.notFoundBack}</Button>
       </section>
     )
   }
@@ -49,7 +52,7 @@ export default function ProjectDetails() {
     <article className="pt-28 md:pt-36">
       {/* Title */}
       <header className="gutter split items-start">
-        <p className="font-mono text-[13px] uppercase tracking-wide md:pt-5">/Work</p>
+        <p className="font-mono text-[13px] uppercase tracking-wide md:pt-5">{d.work}</p>
         <div>
           <motion.h1
             initial={{ opacity: 0, y: 28 }}
@@ -80,7 +83,7 @@ export default function ProjectDetails() {
         <div className="overflow-hidden rounded-2xl bg-[#f1f1f1]">
           <img
             src={project.image}
-            alt={`${project.title} preview`}
+            alt={fmt(d.previewAlt, { title: project.title })}
             width={1600}
             height={1000}
             className="aspect-[16/10] w-full object-cover md:aspect-[16/9]"
@@ -91,9 +94,9 @@ export default function ProjectDetails() {
       {/* Meta table */}
       <Reveal>
         <dl className="gutter mt-6 md:mt-12">
-          <Row label="Type">{project.category}</Row>
-          <Row label="Year">{project.year}</Row>
-          <Row label="Technologies">
+          <Row label={d.type}>{project.category}</Row>
+          <Row label={d.year}>{project.year}</Row>
+          <Row label={d.technologies}>
             <ul className="flex flex-wrap gap-3">
               {project.technologies.map((t) => (
                 <li key={t} className="rounded bg-[#f1f1f1] px-2.5 py-1.5 font-mono text-[13px] uppercase tracking-wide">
@@ -103,17 +106,17 @@ export default function ProjectDetails() {
             </ul>
           </Row>
           {(project.liveUrl || project.repoUrl) && (
-            <Row label="Links">
+            <Row label={d.links}>
               <div className="flex flex-wrap gap-x-8 gap-y-3 text-lg">
                 {project.liveUrl && (
                   <a href={project.liveUrl} target="_blank" rel="noreferrer noopener" className="group inline-flex items-center gap-1.5 underline underline-offset-4">
-                    Live website
+                    {d.live}
                     <ArrowUpRight size={18} strokeWidth={1.5} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                   </a>
                 )}
                 {project.repoUrl && (
                   <a href={project.repoUrl} target="_blank" rel="noreferrer noopener" className="group inline-flex items-center gap-1.5 underline underline-offset-4">
-                    Repository
+                    {d.repo}
                     <ArrowUpRight size={18} strokeWidth={1.5} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                   </a>
                 )}
@@ -124,13 +127,13 @@ export default function ProjectDetails() {
       </Reveal>
 
       <div className="gutter mt-10 md:mt-16">
-        <Block label="Overview">
+        <Block label={d.overview}>
           <p className="max-w-[40ch] text-[clamp(1.4rem,2.4vw,2rem)] font-light leading-[1.45]">
             {project.overview}
           </p>
         </Block>
 
-        <Block label="Key features">
+        <Block label={d.features}>
           <ul className="max-w-[56ch] divide-y divide-line border-y border-line text-lg font-light">
             {project.features.map((f) => (
               <li key={f} className="py-4">
@@ -140,7 +143,7 @@ export default function ProjectDetails() {
           </ul>
         </Block>
 
-        <Block label="My role">
+        <Block label={d.role}>
           <ul className="max-w-[56ch] space-y-3 text-lg font-light leading-relaxed">
             {project.role.map((r) => (
               <li key={r} className="flex gap-3">
@@ -160,11 +163,11 @@ export default function ProjectDetails() {
           className="group inline-flex items-center gap-2 text-lg"
         >
           <ArrowLeft size={20} strokeWidth={1.5} className="transition-transform group-hover:-translate-x-1" />
-          Back to Projects
+          {d.back}
         </Link>
         {projects.length > 1 && (
           <Link to={`/projects/${next.slug}`} className="group inline-flex items-center gap-2 text-lg">
-            Next: {next.title}
+            {d.next}: {next.title}
             <ArrowUpRight size={20} strokeWidth={1.5} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </Link>
         )}

@@ -2,19 +2,22 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { navItems, site } from '../data/site'
+import { navIds, site } from '../data/site'
 import { useActiveSection } from '../hooks/useActiveSection'
 import { useSectionNav } from '../hooks/useSectionNav'
+import { useI18n } from '../i18n/LanguageContext'
 import { scrollToTop, setScrollLocked } from '../lib/smoothScroll'
 import Button from './Button'
+import LanguageSwitcher from './LanguageSwitcher'
 
 export default function Navbar() {
   const { pathname } = useLocation()
+  const { t } = useI18n()
   const goTo = useSectionNav()
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
 
-  const ids = useMemo(() => navItems.map((n) => n.id), [])
+  const ids = useMemo(() => [...navIds], [])
   const spy = useActiveSection(ids)
   // Home page: follow scroll position. Contact page: highlight "Contact".
   const active = pathname === '/' ? spy : pathname === '/contact' ? 'contact' : ''
@@ -35,7 +38,7 @@ export default function Navbar() {
 
   const handleNav = (id: string) => {
     setOpen(false)
-    // "Contact" scrolls to the footer on Home; on the Contact page it goes home first.
+    // "Contact" scrolls to the footer on Home; on other pages it goes home first.
     goTo(id)
   }
 
@@ -53,7 +56,7 @@ export default function Navbar() {
       }`}
     >
       <nav
-        aria-label="Primary"
+        aria-label={t.nav.primary}
         className="flex h-[60px] items-center justify-between px-4 md:h-[68px] md:px-[18px]"
       >
         <Link
@@ -67,18 +70,18 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop */}
-        <div className="hidden items-center gap-12 md:flex">
+        <div className="hidden items-center gap-10 md:flex lg:gap-12">
           <ul className="flex items-center gap-10 lg:gap-14">
-            {navItems.map((item) => (
-              <li key={item.id}>
+            {navIds.map((id) => (
+              <li key={id}>
                 <button
                   type="button"
-                  onClick={() => handleNav(item.id)}
-                  className={linkClass(item.id)}
-                  aria-current={active === item.id ? 'true' : undefined}
+                  onClick={() => handleNav(id)}
+                  className={linkClass(id)}
+                  aria-current={active === id ? 'true' : undefined}
                 >
-                  {item.label}
-                  {active === item.id && (
+                  {t.nav[id]}
+                  {active === id && (
                     <motion.span
                       layoutId="nav-underline"
                       className="absolute inset-x-0 -bottom-0.5 h-px bg-ink"
@@ -89,20 +92,26 @@ export default function Navbar() {
               </li>
             ))}
           </ul>
-          <Button to="/contact">Let’s Talk</Button>
+          <div className="flex items-center gap-3">
+            <LanguageSwitcher />
+            <Button to="/contact">{t.nav.letsTalk}</Button>
+          </div>
         </div>
 
-        {/* Mobile toggle */}
-        <button
-          type="button"
-          className="-mr-2 grid h-11 w-11 place-items-center md:hidden"
-          aria-label={open ? 'Close menu' : 'Open menu'}
-          aria-expanded={open}
-          aria-controls="mobile-menu"
-          onClick={() => setOpen((v) => !v)}
-        >
-          {open ? <X size={24} /> : <Menu size={24} />}
-        </button>
+        {/* Mobile */}
+        <div className="flex items-center gap-1 md:hidden">
+          <LanguageSwitcher />
+          <button
+            type="button"
+            className="grid h-11 w-11 place-items-center"
+            aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            onClick={() => setOpen((v) => !v)}
+          >
+            {open ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
       </nav>
 
       <AnimatePresence>
@@ -116,21 +125,21 @@ export default function Navbar() {
             className="overflow-hidden bg-white md:hidden"
           >
             <ul className="flex flex-col gap-2 px-5 pt-8">
-              {navItems.map((item, i) => (
+              {navIds.map((id, i) => (
                 <motion.li
-                  key={item.id}
+                  key={id}
                   initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.08 + i * 0.06 }}
                 >
                   <button
                     type="button"
-                    onClick={() => handleNav(item.id)}
+                    onClick={() => handleNav(id)}
                     className={`block w-full border-b border-line py-5 text-left text-4xl tracking-tight ${
-                      active === item.id ? 'text-ink' : 'text-ink/55'
+                      active === id ? 'text-ink' : 'text-ink/55'
                     }`}
                   >
-                    {item.label}
+                    {t.nav[id]}
                   </button>
                 </motion.li>
               ))}
@@ -140,7 +149,7 @@ export default function Navbar() {
                 transition={{ delay: 0.35 }}
                 className="pt-8"
               >
-                <Button to="/contact">Let’s Talk</Button>
+                <Button to="/contact">{t.nav.letsTalk}</Button>
               </motion.li>
             </ul>
           </motion.div>

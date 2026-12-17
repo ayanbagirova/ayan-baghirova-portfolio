@@ -1,18 +1,20 @@
 import { motion } from 'framer-motion'
 import { tools } from '../data/tools'
+import { useI18n } from '../i18n/LanguageContext'
 import Reveal from './Reveal'
 import SplitHeading from './SplitHeading'
 
 export default function TechStack() {
+  const { t } = useI18n()
   return (
     <section id="stack" className="bg-mist pb-24 md:pb-32">
       <div className="gutter grid gap-10 lg:grid-cols-12 lg:gap-8">
         <div className="lg:col-span-4">
           <Reveal>
-            <p className="eyebrow">(02) Tools &amp; Technologies</p>
+            <p className="eyebrow">{t.tools.eyebrow}</p>
           </Reveal>
           <SplitHeading
-            text="The tools I reach for, day to day."
+            text={t.tools.heading}
             className="section-title mt-8 max-w-[12ch] text-[clamp(1.9rem,3.6vw,3rem)] leading-[1.08]"
           />
         </div>

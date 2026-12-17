@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { AlertCircle, ArrowRight, CheckCircle2, Loader2 } from 'lucide-react'
 import { useState, type ChangeEvent, type FormEvent } from 'react'
+import { useI18n } from '../i18n/LanguageContext'
 import { EmailNotConfiguredError, sendContactEmail } from '../lib/sendEmail'
 import { validateContact, type ContactErrors, type ContactValues } from '../lib/validation'
 
@@ -12,11 +13,13 @@ const fieldBase =
   'w-full rounded-xl border bg-mist px-4 py-3.5 font-sans text-base text-ink placeholder:text-ink/35 transition focus:border-ink focus:bg-white focus:outline-none'
 
 export default function ContactForm() {
+  const { t } = useI18n()
+  const f = t.form
   const [values, setValues] = useState<ContactValues>(empty)
   const [errors, setErrors] = useState<ContactErrors>({})
   const [touched, setTouched] = useState<Partial<Record<keyof ContactValues, boolean>>>({})
   const [status, setStatus] = useState<Status>('idle')
-  const [errorMsg, setErrorMsg] = useState('')
+  const [errorKind, setErrorKind] = useState<'notConfigured' | 'error'>('error')
   const [trap, setTrap] = useState('') // honeypot — real users never fill this
 
   const onChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -54,17 +57,16 @@ export default function ContactForm() {
       setTouched({})
       setErrors({})
     } catch (err) {
-      setErrorMsg(
-        err instanceof EmailNotConfiguredError
-          ? 'The email service is not configured yet. Please email me directly instead.'
-          : 'Something went wrong while sending your message. Please try again or email me directly.',
-      )
+      // EmailJS errors carry { status, text } — the text says exactly what is wrong.
+      console.error('EmailJS send failed:', err)
+      setErrorKind(err instanceof EmailNotConfiguredError ? 'notConfigured' : 'error')
       setStatus('error')
     }
   }
 
   const field = (name: keyof ContactValues, label: string, placeholder: string, type = 'text') => {
-    const err = touched[name] ? errors[name] : undefined
+    const errKey = touched[name] ? errors[name] : undefined
+    const err = errKey ? f.errors[errKey] : undefined
     const id = `field-${name}`
     return (
       <div>
@@ -94,7 +96,8 @@ export default function ContactForm() {
     )
   }
 
-  const messageErr = touched.message ? errors.message : undefined
+  const messageKey = touched.message ? errors.message : undefined
+  const messageErr = messageKey ? f.errors[messageKey] : undefined
 
   return (
     <form
@@ -102,13 +105,13 @@ export default function ContactForm() {
       noValidate
       className="space-y-5 rounded-[28px] border border-line/80 bg-white p-6 shadow-[0_20px_60px_-30px_rgba(0,0,0,0.18)] md:p-8"
     >
-      {field('name', 'Name', 'Jane Smith')}
-      {field('email', 'Email', 'jane@company.com', 'email')}
-      {field('subject', 'Subject', 'Project inquiry')}
+      {field('name', f.name, f.phName)}
+      {field('email', f.email, f.phEmail, 'email')}
+      {field('subject', f.subject, f.phSubject)}
 
       <div>
         <label htmlFor="field-message" className="mb-2 block font-sans text-[12px] font-medium uppercase tracking-[0.18em] text-muted">
-          Message
+          {f.message}
         </label>
         <textarea
           id="field-message"
@@ -117,7 +120,7 @@ export default function ContactForm() {
           value={values.message}
           onChange={onChange}
           onBlur={onBlur}
-          placeholder="Tell me about your project..."
+          placeholder={f.phMessage}
           aria-invalid={!!messageErr}
           aria-describedby={messageErr ? 'field-message-error' : undefined}
           required
@@ -147,11 +150,11 @@ export default function ContactForm() {
       >
         {status === 'loading' ? (
           <>
-            <Loader2 size={18} className="animate-spin" aria-hidden /> Sending…
+            <Loader2 size={18} className="animate-spin" aria-hidden /> {f.sending}
           </>
         ) : (
           <>
-            Send Message <ArrowRight size={18} aria-hidden />
+            {f.send} <ArrowRight size={18} aria-hidden />
           </>
         )}
       </motion.button>
@@ -167,7 +170,7 @@ export default function ContactForm() {
               className="flex items-start gap-2 rounded-xl bg-lime/40 px-4 py-3 font-sans text-sm text-ink"
             >
               <CheckCircle2 size={18} className="mt-0.5 shrink-0" aria-hidden />
-              Thank you! Your message has been sent. I’ll get back to you soon.
+              {f.success}
             </motion.p>
           )}
           {status === 'error' && (
@@ -180,7 +183,7 @@ export default function ContactForm() {
               className="flex items-start gap-2 rounded-xl bg-red-50 px-4 py-3 font-sans text-sm text-red-700"
             >
               <AlertCircle size={18} className="mt-0.5 shrink-0" aria-hidden />
-              {errorMsg}
+              {f[errorKind]}
             </motion.p>
           )}
         </AnimatePresence>

@@ -7,8 +7,12 @@ interface SplitHeadingProps {
   delay?: number
 }
 
-/** Heading whose words rise out of a mask one after another when scrolled into view. */
-export default function SplitHeading({ text, as = 'h2', className = '', delay = 0 }: SplitHeadingProps) {
+
+export default function SplitHeading(props: SplitHeadingProps) {
+  return <SplitHeadingInner key={props.text} {...props} />
+}
+
+function SplitHeadingInner({ text, as = 'h2', className = '', delay = 0 }: SplitHeadingProps) {
   const Tag = motion[as]
   const words = text.split(' ')
   return (

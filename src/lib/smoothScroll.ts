@@ -34,7 +34,8 @@ export function scrollToSection(id: string) {
 }
 
 export function scrollToTop(immediate = false) {
-  if (lenis) lenis.scrollTo(0, { immediate, duration: 1.4 })
+  // force: still works while the mobile menu has the scroller paused
+  if (lenis) lenis.scrollTo(0, { immediate, duration: 1.4, force: true })
   else window.scrollTo({ top: 0, left: 0, behavior: immediate ? 'instant' : 'smooth' })
 }
 

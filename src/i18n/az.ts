@@ -80,7 +80,7 @@ export const az: Dictionary = {
         points: [
           "Azərbaycan Dövlət Neft və Sənaye Universiteti. Biznes biliklərini informasiya texnologiyaları ilə birləşdirən ixtisas.",
         ],
-        tags: ["Biznes informatika", "İnformasiya texnologiyaları"],
+        tags: ["Biznes informatika", "Biznesin Idarə Edilməsi"],
       },
       {
         title: "Frontend Proqramlaşdırma",

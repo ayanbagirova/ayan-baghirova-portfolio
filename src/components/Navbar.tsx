@@ -36,11 +36,12 @@ export default function Navbar() {
     return () => setScrollLocked(false)
   }, [open])
 
-  const handleNav = (id: string) => {
-    setOpen(false)
-    // "Contact" scrolls to the footer on Home; on other pages it goes home first.
-    goTo(id)
-  }
+const handleNav = (id: string) => {
+  setOpen(false)
+  // Wait a moment so the menu finishes unlocking the page first.
+  // "Contact" scrolls to the footer on Home; on other pages it goes home first.
+  window.setTimeout(() => goTo(id), 150)
+}
 
   const linkClass = (id: string) =>
     `relative py-1 text-[15px] transition-colors ${
